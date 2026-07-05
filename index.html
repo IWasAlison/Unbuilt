@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>UNBUILT — Virtual Walkthrough</title>
+<meta name="description" content="360° panoramic virtual walkthrough by Unbuilt.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div id="app">
+
+  <!-- ===== Header ===== -->
+  <header class="topbar">
+    <div class="topbar__brand">
+      <span class="topbar__mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="22" height="22">
+          <path d="M4 28V13.5L16 4l12 9.5V28" fill="none" stroke="currentColor" stroke-width="1.6"/>
+          <path d="M4 28h24" stroke="currentColor" stroke-width="1.6"/>
+          <path d="M12 28V18h8v10" fill="none" stroke="currentColor" stroke-width="1.6"/>
+        </svg>
+      </span>
+      <span class="topbar__name">UNBUILT</span>
+      <span class="topbar__divider" aria-hidden="true"></span>
+      <span class="topbar__tag">Virtual Walkthrough</span>
+    </div>
+
+    <div class="topbar__actions">
+      <button class="iconbtn" id="btn-grid" title="Toggle blueprint grid" aria-pressed="false">
+        <svg viewBox="0 0 24 24" width="18" height="18"><path d="M3 9h18M3 15h18M9 3v18M15 3v18" stroke="currentColor" stroke-width="1.4" fill="none"/></svg>
+      </button>
+      <button class="iconbtn" id="btn-fullscreen" title="Fullscreen">
+        <svg viewBox="0 0 24 24" width="18" height="18"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" stroke="currentColor" stroke-width="1.4" fill="none"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- ===== Viewer ===== -->
+  <main class="stage">
+    <canvas id="pano-canvas"></canvas>
+
+    <!-- viewfinder corner brackets -->
+    <div class="viewfinder" aria-hidden="true">
+      <span class="vf vf--tl"></span>
+      <span class="vf vf--tr"></span>
+      <span class="vf vf--bl"></span>
+      <span class="vf vf--br"></span>
+    </div>
+
+    <!-- compass -->
+    <div class="compass" id="compass" aria-hidden="true">
+      <svg viewBox="0 0 60 60" width="52" height="52">
+        <circle cx="30" cy="30" r="27" fill="none" stroke="currentColor" stroke-width="1"/>
+        <g id="compass-needle">
+          <path d="M30 6 L34 30 L30 26 L26 30 Z" fill="currentColor"/>
+        </g>
+        <text x="30" y="12" text-anchor="middle" class="compass__n">N</text>
+      </svg>
+    </div>
+
+    <!-- loading -->
+    <div class="loader" id="loader">
+      <div class="loader__frame">
+        <svg viewBox="0 0 40 40" width="40" height="40">
+          <circle cx="20" cy="20" r="17" fill="none" stroke="rgba(237,234,227,0.15)" stroke-width="2"/>
+          <circle cx="20" cy="20" r="17" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-dasharray="106" stroke-dashoffset="80" id="loader-ring"/>
+        </svg>
+      </div>
+      <div class="loader__label">LOADING PANORAMA</div>
+      <div class="loader__pct" id="loader-pct">0%</div>
+    </div>
+
+    <!-- room label -->
+    <div class="scene-tag" id="scene-tag">
+      <span class="scene-tag__floor" id="scene-tag-floor">GROUND FLOOR</span>
+      <span class="scene-tag__name" id="scene-tag-name">Living Room</span>
+    </div>
+
+    <!-- zoom controls -->
+    <div class="zoomctl">
+      <button id="zoom-in" title="Zoom in">+</button>
+      <div class="zoomctl__track"><div class="zoomctl__fill" id="zoom-fill"></div></div>
+      <button id="zoom-out" title="Zoom out">–</button>
+    </div>
+
+    <div class="drag-hint" id="drag-hint">
+      <svg viewBox="0 0 24 24" width="16" height="16"><path d="M9 12h6M6 9l-3 3 3 3M18 9l3 3-3 3" stroke="currentColor" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>Drag to look around</span>
+    </div>
+
+    <div class="empty-state hidden" id="empty-state">
+      <div class="empty-state__mark">
+        <svg viewBox="0 0 32 32" width="28" height="28"><path d="M4 28V13.5L16 4l12 9.5V28" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+      </div>
+      <div class="empty-state__title">No panoramas found</div>
+      <div class="empty-state__body">
+        Add a 2:1 equirectangular JPG to the <code>/images</code> folder,
+        named like <code>Ground Floor-Living Room.jpg</code>, then refresh.
+      </div>
+    </div>
+  </main>
+
+  <!-- ===== Room switcher ===== -->
+  <footer class="switcher" id="switcher">
+    <!-- populated by app.js -->
+  </footer>
+
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
